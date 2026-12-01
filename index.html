@@ -1646,6 +1646,7 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     cheryT8: 'DIAGNÓSTICO LOCAL > CHERY > TIGGO SERIES > TIGGO 8/TIGGO 8PRO(T18/T1A) > ADAS CALIBRATION > FCM (FRONT CAMERA MODULE) > SPECIAL FUNCTION > "INITIAL ONLINE CALIBRATION" (PARA DINÂMICA) OU "EOL STATIC CALIBRATION" (PARA ESTÁTICA)',
     fiat: "DIAGNOSTICO LOCAL > FIAT > SELEÇÃO MANUAL > TORO (TODOS) > TORO > 2021 > ADAS CALIBRAÇÃO > HALF > SGW (SIM) > FUNÇÃO ESPECIAL > FUNÇÃO VARIADA > CALIBRAÇÃO DE POLO ÚNICO DE SERVIÇO > POSICIONAMENTO E CALIBRAGEM.",
     jeepFFCM: "DIAGNÓSTICO INTELIGENTE > DIAGNOSTICO > DESBLOQUEIO SGW > ADAS > FFCM > CALIBRAÇÃO FFCM",
+    jeepFFCMLocal: "DIAGNOSTICO LOCAL > JEEP > SELECIONAR SISTEMA & VEICULO (MANUALMENTE) > 2020 (VIN 10th) > COMPASS(M1-BRAZIL) > MÓDULO FFCM > FUNÇÃO ESPECIAL > CALIBRAÇÃO FFCM" /* opcional, informado pela equipe Autoglass */,
     bmwX1: "DIAGNÓSTICO INTELIGENTE > CALIBRAÇÃO DO ADAS > LDW > 2⁰ REPOR CALIBRAÇÃO > 3°LER FLUXO DE DADOS > 4°STATUS, CALIBRAÇÃO > 5° ESTADO DA CALIBRAÇÃO *0* SÓ ANDAR COM CARRO ATÉ CHEGAR *100%* E APÓS CARREGAR EM *100%* > GERAR RELATÓRIO DA CALIBRAGEM",
     bmw: "DIAGNÓSTICO INTELIGENTE > CALIBRAÇÃO DO ADAS > (LDW) > 2⁰ REPOR CALIBRAÇÃO > 3°LER FLUXO DE DADOS > 4°STATUS, CALIBRAÇÃO > 5° ESTADO DA CALIBRAÇÃO *0* SÓ ANDAR COM CARRO ATÉ CHEGAR *100%* E APÓS CARREGAR EM *100%* > GERAR RELATÓRIO DA CALIBRAGEM",
     ford: "DIAGNÓSTICO INTELIGENTE > FORD > CALIBRAÇÃO DO ADAS > CALIBRAÇÃO DO SISTEMA AVANÇADO DE ASSISTÊNCIA AO MOTORISTA (ADAS) > ALINHAMENTO DO MODULO A DE PROCESSAMENTO DE IMAGEM (IPMA)",
@@ -1953,12 +1954,16 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
       obs: "Nota de cadastro: a planilha registrava “A MONTADORA JAGUAR ACEITA APENAS CALIBRAÇÃO ESTÁTICA.”. O tipo foi alterado para calibração dinâmica por instrução da equipe Autoglass." }),
 
     // ---------------- JEEP ----------------
-    V("Jeep", "Commander", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminho: P.jeepFFCM }),
+    V("Jeep", "Commander", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminhos: [
+      { rotulo: "Caminho principal", anos: ">=2016", texto: P.jeepFFCM },
+      { rotulo: "Opcional", anos: ">=2016", texto: P.jeepFFCMLocal }] }),
     V("Jeep", "Renegade", { anos: ">=2016", sistema: CF, tipo: "estatica",
       caminho: "DIAGNOSTICO INTELIGENTE > LIBERAR SGW NO SERVIDOR EUROPEU > ADAS > CALIBRAÇÃO DE LANÇA SIMPLES NA REVISÃO > CALIBRAÇÃO!",
       medidas: { altura: "1415 mm", etapas: [{ rotulo: "1ª etapa", distancia: "1,70 m", referencia: "do centro da câmera" }, { rotulo: "2ª etapa", distancia: "2,70 m", referencia: "do centro da câmera" }],
         original: "MEDIDAS: ALTURA 1415MM / 1ª ETAPA 1,70M DO CENTRO DA CAMERA / 2ª ETAPA 2,70M DO CENTRO DA CAMERA" } }),
-    V("Jeep", "Compass", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminho: P.jeepFFCM, orientacoes: [
+    V("Jeep", "Compass", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminhos: [
+      { rotulo: "Caminho principal", anos: ">=2016", texto: P.jeepFFCM },
+      { rotulo: "Opcional", anos: ">=2016", texto: P.jeepFFCMLocal }], orientacoes: [
       { titulo: "Orientação física", texto: "Caso apareça erro no painel relacionado à parte física do veículo, verificar se a câmera está fora de posição. A loja deve verificar e reposicionar a câmera caso necessário." },
       { titulo: "Outra orientação", texto: "Caso o volante apresente desalinhamento e não seja possível realizar a calibração, considerar que pode existir um problema físico no veículo interferindo no sistema ADAS." }] }),
     V("Jeep", "Gladiator", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminho: "DIAGNÓSTICO INTELIGENTE > ADAS > DESBLOQUEIO SGW > ADAS > FFCM > CALIBRAÇÃO FFCM" }),
@@ -1976,6 +1981,9 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     V("Land Rover", "Range Rover", { anos: ">=2016", tipo: "dinamica" }),
     V("Land Rover", "Range Rover Sport", { anos: ">=2016", caminho: P.land }),
     V("Land Rover", "Defender", { anos: ">=2016", tipo: "dinamica", caminho: P.land }),
+
+    // ---------------- LEAPMOTOR ----------------
+    V("Leapmotor", "Todos os modelos", { generico: true, anos: ">=2016" }) /* informado pela equipe Autoglass: não calibra nenhum veículo */,
 
     // ---------------- MERCEDES BENZ ----------------
     ...["C200", "C300", "Classe E", "Classe S", "GLA / GLB", "GLC / GLE / GLS", "EQA / EQB / EQC / EQS"].map(m =>
@@ -2241,7 +2249,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     { marca: "Mitsubishi", ...atencao("MITSUBISHI ACIMA DE 2025 NÃO ESTÁ CALIBRANDO DEVIDO GATEWAY DE SEGURANÇA QUE POSSUI NA MONTADORA. ESTÁ APENAS GERANDO DIAGNÓSTICO.") },
     { marca: "Renault", ...critico("VEÍCULOS DA MONTADORA RENAULT NÃO ESTAMOS CALIBRANDO POIS NÃO TEMOS O ALVO EM LOJA E NOSSO SCANNER NÃO TEM IDENTIFICAÇÃO DO RENAULT.") },
     { marca: "Geely", ...critico("NOSSO SCANNER AINDA NÃO ESTÁ CALIBRANDO ESTA MONTADORA E NÃO ESTÁ GERANDO DIAGNÓSTICO.") },
-    { marca: "Jetour", ...critico("NOSSO SCANNER AINDA NÃO ESTÁ CALIBRANDO ESTA MONTADORA E NÃO ESTÁ GERANDO DIAGNÓSTICO.") }
+    { marca: "Jetour", ...critico("NOSSO SCANNER AINDA NÃO ESTÁ CALIBRANDO ESTA MONTADORA E NÃO ESTÁ GERANDO DIAGNÓSTICO.") },
+    { marca: "Leapmotor", ...critico("A MONTADORA LEAPMOTOR NÃO CALIBRA NENHUM VEÍCULO.") }
   ];
 
   /* Perguntas e respostas da planilha (texto literal). marcas "TODOS" = todas. */
@@ -2468,6 +2477,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
      O id precisa ser único: é ele que marca a novidade como lida no navegador.
      ========================================================== */
   const novidades = [
+    { id: "2026-11-23-jeep-opcional", data: "2026-11-23", tipo: "alterado", titulo: "Jeep Compass e Commander: caminho opcional", descricao: "Compass e Commander ganharam um caminho opcional de calibração pelo Diagnóstico Local (módulo FFCM), para todos os anos.", link: "#/consulta?marca=Jeep" },
+    { id: "2026-11-23-leapmotor", data: "2026-11-23", tipo: "alterado", titulo: "Leapmotor: não calibra", descricao: "A montadora Leapmotor não calibra nenhum veículo. O alerta já aparece na consulta e em Alertas importantes.", link: "#/consulta?marca=Leapmotor" },
     { id: "2026-11-18-sugestoes", data: "2026-11-18", tipo: "novo", titulo: "Sugestões para o site", descricao: "Agora você pode enviar ideias, erros encontrados e correções para o portal. Acesse pelo menu Informações ou pelo rodapé.", link: "#/sugestoes" },
     { id: "2026-11-18-tour", data: "2026-11-18", tipo: "novo", titulo: "Tour de boas-vindas", descricao: "No primeiro acesso, um tour rápido apresenta as funções do site. Para rever, use Rever o tour do site no menu Informações ou no rodapé.", link: "#/tour" },
     { id: "2026-11-12-shorts", data: "2026-11-12", tipo: "novo", titulo: "Vídeos sobre as funções do ADAS", descricao: "A página inicial ganhou a seção Entenda cada função do ADAS, com vídeos curtos sobre cada sistema de assistência ao motorista.", link: "#/" },
