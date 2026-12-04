@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10082F">
 <meta name="color-scheme" content="light">
-<title>Suporte Técnico - CEC | Grupo Autoglass</title>
+<title>Portal do Suporte Técnico - CEC | Grupo Autoglass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -1553,10 +1553,15 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
 .tour-pular{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
 .tour button:focus-visible{outline:2px solid var(--c-azul);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.tour-foco{transition:none}}
+/* ---------- Nome "Portal do Suporte Técnico - CEC" (mais longo): permite quebrar linha ---------- */
+.login-card h1{white-space:normal;text-wrap:balance}
+.gb-card h1{white-space:normal;text-wrap:balance;font-size:clamp(24px,6.4cqi,44px)}
+.sb-nome{white-space:normal;max-width:190px;line-height:1.15}
+@media (max-width:600px){.portal-nome{white-space:normal;line-height:1.15}}
 </style>
 </head>
 <body>
-<div id="root"><p style="padding:24px;font-family:system-ui">Carregando o Suporte Técnico - CEC…</p></div>
+<div id="root"><p style="padding:24px;font-family:system-ui">Carregando o Portal do Suporte Técnico - CEC…</p></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -2348,7 +2353,7 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     qcar: {
       nome: "Fonte: QCar / LAUNCH",
       url: "https://qcar.x431.com/inquiry/adas.html?lan=1001#/vehicles",
-      situacao: "Ferramenta externa de apoio e consulta manual. Não é utilizada como fonte automática de dados do Suporte Técnico - CEC.",
+      situacao: "Ferramenta externa de apoio e consulta manual. Não é utilizada como fonte automática de dados do Portal do Suporte Técnico - CEC.",
       usoAutomatico: false,
       ultimaTentativa: "08/10/2026",
       registros: []
@@ -2382,8 +2387,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     ] },
     { id: "portas", nome: "Portas", icone: "🚪", descricao: "Instalação e substituição de peças e componentes de portas.", itens: [] },
     { id: "calibracao", nome: "Dicas e PDF de calibração", icone: "🎯", descricao: "Manuais em PDF e dicas práticas para a calibração ADAS.", itens: [
-      { id: "exclusao-instalacao-software-vw", tipo: "pdf", titulo: "Exclusão e Instalação Software Volkswagen", aplicacao: "Volkswagen", resumo: "PDF no repositório de materiais do Suporte Técnico - CEC.", link: "https://github.com/suportetecnicoadas/suportetecnicocec/blob/main/Exclus%C3%A3o%20e%20Instala%C3%A7%C3%A3o%20Software%20Volkswagen.pdf" },
-      { id: "laudo-tecnico-scanner-checklist", tipo: "pdf", titulo: "Laudo Técnico Scanner – Checklist", resumo: "PDF no repositório de materiais do Suporte Técnico - CEC.", link: "https://github.com/suportetecnicoadas/suportetecnicocec/blob/main/Laudo_Tecnico_Scanner_Checklist_1.pdf" }
+      { id: "exclusao-instalacao-software-vw", tipo: "pdf", titulo: "Exclusão e Instalação Software Volkswagen", aplicacao: "Volkswagen", resumo: "PDF no repositório de materiais do Portal do Suporte Técnico - CEC.", link: "https://github.com/suportetecnicoadas/suportetecnicocec/blob/main/Exclus%C3%A3o%20e%20Instala%C3%A7%C3%A3o%20Software%20Volkswagen.pdf" },
+      { id: "laudo-tecnico-scanner-checklist", tipo: "pdf", titulo: "Laudo Técnico Scanner – Checklist", resumo: "PDF no repositório de materiais do Portal do Suporte Técnico - CEC.", link: "https://github.com/suportetecnicoadas/suportetecnicocec/blob/main/Laudo_Tecnico_Scanner_Checklist_1.pdf" }
     ], incluiMateriaisPdf: true, incluiDicasGerais: true }
   ];
 
@@ -2477,6 +2482,7 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
      O id precisa ser único: é ele que marca a novidade como lida no navegador.
      ========================================================== */
   const novidades = [
+    { id: "2026-11-23-nome-portal", data: "2026-11-23", tipo: "alterado", titulo: "Novo nome: Portal do Suporte Técnico - CEC", descricao: "O site passou a se chamar Portal do Suporte Técnico - CEC.", link: "#/sobre" },
     { id: "2026-11-23-jeep-opcional", data: "2026-11-23", tipo: "alterado", titulo: "Jeep Compass e Commander: caminho opcional", descricao: "Compass e Commander ganharam um caminho opcional de calibração pelo Diagnóstico Local (módulo FFCM), para todos os anos.", link: "#/consulta?marca=Jeep" },
     { id: "2026-11-23-leapmotor", data: "2026-11-23", tipo: "alterado", titulo: "Leapmotor: não calibra", descricao: "A montadora Leapmotor não calibra nenhum veículo. O alerta já aparece na consulta e em Alertas importantes.", link: "#/consulta?marca=Leapmotor" },
     { id: "2026-11-18-sugestoes", data: "2026-11-18", tipo: "novo", titulo: "Sugestões para o site", descricao: "Agora você pode enviar ideias, erros encontrados e correções para o portal. Acesse pelo menu Informações ou pelo rodapé.", link: "#/sugestoes" },
@@ -3578,7 +3584,7 @@ function Inicio() {
         </svg>
         <div className="gb-card">
           <p className="bn-pre">Bem-vindo(a) ao</p>
-          <h1>Suporte Técnico - CEC</h1>
+          <h1>Portal do Suporte Técnico - CEC</h1>
           <p className="bn-sub">Encontre rapidamente informações sobre calibração, medidas, procedimentos e orientações técnicas.</p>
         </div>
       </div>
@@ -4095,7 +4101,7 @@ function QcarPagina() {
       <div className="panel">
         <div className="panel-head"><h2>Uso do QCar neste portal</h2></div>
         <p>O QCar é uma ferramenta externa de apoio e consulta manual. O portal não realiza pesquisas, extrações, sincronizações nem atualizações automáticas a partir do QCar.</p>
-        <p>As informações cadastradas no Suporte Técnico - CEC são independentes do QCar. Medidas, anos de aplicação, tipos de calibração e procedimentos não são alterados nem substituídos com base nele, e nenhum veículo ou registro novo é criado a partir dele.</p>
+        <p>As informações cadastradas no Portal do Suporte Técnico - CEC são independentes do QCar. Medidas, anos de aplicação, tipos de calibração e procedimentos não são alterados nem substituídos com base nele, e nenhum veículo ou registro novo é criado a partir dele.</p>
         <p>Medidas, alvos, alturas, distâncias e tipos de calibração devem ser obtidos diretamente do QCar ou de uma fonte técnica validada. Este portal não preenche nenhum desses dados automaticamente.</p>
       </div>
     </div>
@@ -4200,9 +4206,9 @@ function Sobre() {
   ];
   const exemplos = ["Toro medidas", "Compass dinâmica", "LAM01-02", "Corolla 2024", "Titano possui ADAS?"];
   return html`<section className="section"><div className="wrap narrow prose sobre">
-    <h1 style=${{ fontSize: "clamp(28px, 6vw, 40px)", marginBottom: "14px" }}>Sobre o Suporte Técnico - CEC</h1>
+    <h1 style=${{ fontSize: "clamp(28px, 6vw, 40px)", marginBottom: "14px" }}>Sobre o Portal do Suporte Técnico - CEC</h1>
     <p className="quote">Transformar o conhecimento interno do suporte ADAS em uma central de consulta rápida para as lojas.</p>
-    <p>O Suporte Técnico - CEC reúne, em um só lugar, as informações de calibração ADAS mantidas pela equipe de suporte técnico do Grupo Autoglass. Lojas próprias, credenciadas e técnicos encontram a resposta em poucos cliques, e o suporte se concentra nos casos mais complexos.</p>
+    <p>O Portal do Suporte Técnico - CEC reúne, em um só lugar, as informações de calibração ADAS mantidas pela equipe de suporte técnico do Grupo Autoglass. Lojas próprias, credenciadas e técnicos encontram a resposta em poucos cliques, e o suporte se concentra nos casos mais complexos.</p>
 
     <h2 className="sobre-h2">O que você encontra</h2>
     <div className="sobre-grid">${recursos.filter(r => linkPermitido(r.h)).map(r => html`<a className="sobre-card" key=${r.t} href=${r.h}>
@@ -5310,7 +5316,7 @@ function BotoesSuporte() {
   return html`<div className="as-acoes">${contatosDoAcesso().map(c => html`<a key=${c.numero} className="btn btn-wa as-wa" href=${linkWhatsApp(c.whatsapp)} target="_blank" rel="noopener noreferrer">${ICONE_WHATSAPP}<span>Falar no WhatsApp</span></a>`)}</div>`;
 }
 function RespostaAssist({ r, perguntar }) {
-  if (r.tipo === "saudacao") return html`<p>Olá! Eu sou o Assistente Zayon, do Suporte Técnico - CEC. Pergunte sobre um veículo, como <em>medidas do Toro</em>, ou uma dúvida, como <em>veículo com estepe calibra?</em></p>`;
+  if (r.tipo === "saudacao") return html`<p>Olá! Eu sou o Assistente Zayon, do Portal do Suporte Técnico - CEC. Pergunte sobre um veículo, como <em>medidas do Toro</em>, ou uma dúvida, como <em>veículo com estepe calibra?</em></p>`;
   if (r.tipo === "contato") return html`<div><p>Este é o contato do suporte técnico ADAS, pelo WhatsApp. Tenha em mãos a marca, o modelo, o ano do veículo e o que já foi verificado.</p>
     <ul className="as-contatos">${contatosDoAcesso().map(c => html`<li key=${c.numero}><strong>${c.titulo}:</strong> ${c.numero}</li>`)}</ul><${BotoesSuporte} /></div>`;
   if (r.tipo === "agradece") return html`<p>Por nada! Se precisar, é só perguntar de novo.</p>`;
@@ -5370,10 +5376,10 @@ function Assistente() {
   };
   const fecharNoCelular = e => { if (e.target.closest("a") && window.innerWidth < 601) setAberto(false); };
   return html`<div className="assist">
-    ${aberto && html`<section className="assist-painel" role="dialog" aria-label="Assistente Zayon, do Suporte Técnico - CEC">
+    ${aberto && html`<section className="assist-painel" role="dialog" aria-label="Assistente Zayon, do Portal do Suporte Técnico - CEC">
       <header className="as-head">
         <span className="as-avatar" aria-hidden="true"><${Ic} n="chat" /></span>
-        <span><strong>Assistente Zayon</strong><small>Suporte Técnico - CEC</small></span>
+        <span><strong>Assistente Zayon</strong><small>Portal do Suporte Técnico - CEC</small></span>
         <button type="button" className="as-fechar" aria-label="Fechar o Assistente Zayon" onClick=${() => setAberto(false)}>✕</button>
       </header>
       <div className="as-msgs" aria-live="polite" onClick=${fecharNoCelular}>
@@ -5390,7 +5396,7 @@ function Assistente() {
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
       </form>
     </section>`}
-    <button type="button" className=${"assist-fab" + (aberto ? " aberto" : "")} aria-expanded=${aberto} aria-label=${aberto ? "Fechar o Assistente Zayon" : "Falar com o Assistente Zayon, do Suporte Técnico - CEC"} onClick=${() => setAberto(!aberto)}>
+    <button type="button" className=${"assist-fab" + (aberto ? " aberto" : "")} aria-expanded=${aberto} aria-label=${aberto ? "Fechar o Assistente Zayon" : "Falar com o Assistente Zayon, do Portal do Suporte Técnico - CEC"} onClick=${() => setAberto(!aberto)}>
       ${aberto ? html`<span aria-hidden="true">✕</span>` : html`<${Ic} n="chat" /><span className="fab-t">Assistente Zayon</span>`}
     </button>
   </div>`;
@@ -5698,7 +5704,7 @@ const marcarTourVisto = email => { const l = lerLS(TOUR_CHAVE, []) || []; const 
 function passosTour() {
   const cred = ehCredenciada();
   return [
-    { t: "Boas-vindas ao Suporte Técnico - CEC", d: "Em poucos passos, você vai conhecer as principais funções do site. Leva menos de um minuto." },
+    { t: "Boas-vindas ao Portal do Suporte Técnico - CEC", d: "Em poucos passos, você vai conhecer as principais funções do site. Leva menos de um minuto." },
     { alvo: [".busca-box .searchbox"], t: "Pesquise o veículo", d: "Digite a marca, o modelo, o ano ou a sua dúvida. Também dá para pesquisar pelo código do alvo, como LAM01-02." },
     { alvo: [".mais-acessados"], t: "Mais acessados", d: "Atalhos para as fichas dos veículos mais consultados. Um toque abre a ficha completa." },
     { alvo: [".menubar .menu", ".hamb"], t: "Menu", d: cred
@@ -5788,7 +5794,7 @@ function SugestoesPagina({ sessao, params }) {
   const [erro, setErro] = useState("");
   const [etapa, setEtapa] = useState("form"); // form | enviando | ok | falha
   const quem = (cred ? "CNPJ: " : "E-mail: ") + sessao.email;
-  const texto = () => ["Sugestão para o site Suporte Técnico - CEC", "Tipo: " + f.tipo, f.area && "Assunto: " + f.area,
+  const texto = () => ["Sugestão para o site Portal do Suporte Técnico - CEC", "Tipo: " + f.tipo, f.area && "Assunto: " + f.area,
     f.nome.trim() && "Nome: " + f.nome.trim(), f.loja.trim() && "Loja: " + f.loja.trim(), quem]
     .filter(Boolean).join("\n") + "\n\n" + f.msg.trim();
   const assunto = () => "Sugestão para o site: " + f.tipo + (f.area ? " (" + f.area + ")" : "");
@@ -5921,8 +5927,8 @@ function App({ sessao, onSair }) {
   return html`<${React.Fragment}>
     <header className="top">
       <div className="suitebar"><div className="wrap">
-        <a className="sb-logo" href="#/" aria-label="Suporte Técnico - CEC, Grupo Autoglass, início"><img src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" /></a>
-        <span className="sb-nome" aria-hidden="true">Suporte Técnico - CEC</span>
+        <a className="sb-logo" href="#/" aria-label="Portal do Suporte Técnico - CEC, Grupo Autoglass, início"><img src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" /></a>
+        <span className="sb-nome" aria-hidden="true">Portal do Suporte Técnico - CEC</span>
         <form className="sb-busca" role="search" onSubmit=${e => { e.preventDefault(); const v = e.target.querySelector("input").value.trim(); location.hash = "#/consulta" + (v ? "?q=" + encodeURIComponent(v) : ""); e.target.querySelector("input").blur(); }}>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20"/></svg>
           <input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck=${false} placeholder="Pesquisar no portal" aria-label="Pesquisar no portal" />
@@ -5940,7 +5946,7 @@ function App({ sessao, onSair }) {
         </div>
       </div></div>
       <div className="titlebar"><div className="wrap">
-        <a className="logo" href="#/" aria-label="Suporte Técnico - CEC, Grupo Autoglass, início"><span className="portal-nome">Suporte Técnico - CEC</span><span className="logo-sep" aria-hidden="true"></span><img src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" /></a>
+        <a className="logo" href="#/" aria-label="Portal do Suporte Técnico - CEC, Grupo Autoglass, início"><span className="portal-nome">Portal do Suporte Técnico - CEC</span><span className="logo-sep" aria-hidden="true"></span><img src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" /></a>
       </div></div>
       <${MenuDesktop} ativo=${ativoTop} atual=${atual} />
       ${menuAberto && html`<${MenuMobile} ativo=${ativoTop} atual=${atual} fechar=${() => setMenuAberto(false)} email=${sessao.email} onSair=${onSair} />`}
@@ -5951,7 +5957,7 @@ function App({ sessao, onSair }) {
       <img className="footlogo" src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" />
       <p><strong>Importante:</strong> As informações deste portal são destinadas à consulta técnica e devem ser utilizadas conforme os procedimentos e orientações vigentes da Autoglass. Em caso de divergência ou situação não contemplada, acione o suporte técnico ADAS.</p>
       ${secao !== "" && html`<p className="footcontato"><a href="#/contato"><strong>${ehCredenciada() ? "Suporte Técnico ADAS" : "Suporte Técnico"}</strong></a>, acionamento via WhatsApp: ${contatosDoAcesso().map(c => html`<span key=${c.numero}>${c.numero}</span>`)}</p>`}
-      <p>Suporte Técnico - CEC, Grupo Autoglass. <a href="#/sobre">Sobre o projeto</a> · <a href="#/sugestoes">Sugestões para o site</a> · <a href="#/tour">Rever o tour do site</a></p>
+      <p>Portal do Suporte Técnico - CEC, Grupo Autoglass. <a href="#/sobre">Sobre o projeto</a> · <a href="#/sugestoes">Sugestões para o site</a> · <a href="#/tour">Rever o tour do site</a></p>
     </div></footer>
     <nav className="bottomnav" aria-label="Acesso rápido">
       ${MENU.map(m => { const on = m.k === "inicio" ? secao === "" : caminhoAtual === m.k; return html`<a key=${m.h} href=${m.h} aria-current=${on ? "page" : undefined}><span aria-hidden="true">${ic(m.i)}</span><span>${m.m}</span></a>`; })}
@@ -6029,7 +6035,7 @@ function Login({ onEntrar }) {
     </svg>
     <form className="login-card" onSubmit=${entrar} noValidate=${true}>
       <img className="login-logo" src=${LOGO_GRUPO} alt="Grupo Autoglass" width="609" height="68" />
-      <h1>Suporte Técnico - CEC</h1>
+      <h1>Portal do Suporte Técnico - CEC</h1>
       <p className="login-sub"><strong>Lojas Autoglass:</strong> entre com o e-mail @autoglass.com.br.<br /><strong>Credenciados:</strong> entre com o CNPJ da loja, só os 14 números.</p>
       <div className="field"><label htmlFor="lg-email">E-mail corporativo ou CNPJ</label>
         <input id="lg-email" type="text" autoComplete="username" autoCapitalize="off" spellCheck=${false} placeholder="E-mail ou CNPJ" value=${email} onInput=${e => { setEmail(e.target.value); setErro(""); }} /></div>
