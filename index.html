@@ -1558,6 +1558,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
 .gb-card h1{white-space:normal;text-wrap:balance;font-size:clamp(24px,6.4cqi,44px)}
 .sb-nome{white-space:normal;max-width:190px;line-height:1.15}
 @media (max-width:600px){.portal-nome{white-space:normal;line-height:1.15}}
+.subhead-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.subhead-row .subhead{margin:0}
 </style>
 </head>
 <body>
@@ -1998,8 +2000,12 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
     V("Mitsubishi", "L200", { tipo: "estatica", medidas: M_MITSU("2023 E 2024"), caminhos: [
       { rotulo: "<=2023", anos: "<=2023", texto: "DIAGNOSTICO LOCAL > MITSUBISHI > FROM 2006 > EUROPA > L200 (KK#,KL#) > 2023 > DESCONHECIDO > DESCONHECIDO > DIESEL OU GASOLINA > FCM/LDW/AHB > FUNÇÃO ESPECIAL > APRENDIZAGEM > CALIBRAÇÃO DA CÂMERA" /* informado pela equipe Autoglass */ },
       { rotulo: ">=2024", anos: ">=2024" /* antes >=2023; alterado por instrução da equipe Autoglass */, texto: "DIAGNÓSTICO LOCAL > FROM 2006 > GERAL - AMERICA DO SUL (LATAM) > TRITON/ L200 (LA#,LB#,LC#) > ANO DO CARRO > DESCONHECIDO >SELECIONA O COMBUSTÍVEL DE ACORDO COM O CARRO> CALIBRAÇÃO ADAS> LDW> FUNÇÃO ESPECIAL> APRENDIZAGEM" }] }),
-    V("Mitsubishi", "Eclipse Cross", { anos: ">=2023", tipo: "estatica", medidas: M_MITSU(">=2023"),
-      caminho: "DIAGNOSTICO LOCAL > MITSUBISHI > FROM 2006 > GENERAL > ECLIPSE CROSS (GK#) > 2024 > 4B11 (2.0, D4, MPI, MIVEC) > F1CJC (CVT-2WD) > GK2W > XTHGL > FCM/LDW/AHB" }),
+    V("Mitsubishi", "Eclipse Cross", { anos: ">=2019", tipo: "estatica",
+      medidas: { anos: "2019 a 2024", altura: "1300 mm", alvo: "420 mm nos braços",
+        etapas: [{ rotulo: "Distância", distancia: "1,75 m", referencia: "do centro da roda até o alvo" }],
+        original: "ALTURA 1300MM; 1,75M DO CENTRO DA RODA ATÉ O ALVO; ALVOS 420MM" } /* informado pela equipe Autoglass */,
+      caminhos: [{ rotulo: "2019 a 2024", anos: "2019 a 2024", texto: "DIAG LOCAL > MITSUBISHI > FROM 2006 > GERAL - AMERICA DO SUL (LATAM) > ECLIPSE CROSS (GK#) > ANO DO CARRO > DESCONHECIDO > DESCONHECIDO > GASOLINA OU DIESEL > ALL > FCM/LDW/AHB" /* informado pela equipe Autoglass */ },
+        { rotulo: ">=2025", anos: ">=2025", texto: "DIAGNOSTICO LOCAL > MITSUBISHI > FROM 2006 > GENERAL > ECLIPSE CROSS (GK#) > 2025 OU 2026 > DESCONHECIDO > DESCONHECIDO > FCM/LDW/AHB" /* 2025 em diante (equipe Autoglass) */ }] }),
     V("Mitsubishi", "Outlander", { anos: ">=2025", tipo: "estatica",
       caminho: "DIAGNÓSTICO LOCAL > FROM 2006 > GERAL - AMERICA DO SUL (LATAM) > OUTLANDER > ANO DO CARRO > DESCONHECIDO >SELECIONA O COMBUSTÍVEL DE ACORDO COM O CARRO> CALIBRAÇÃO ADAS> LDW> FUNÇÃO ESPECIAL> APRENDIZAGEM" /* informado pela equipe Autoglass */ }),
 
@@ -2178,9 +2184,10 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
   l200.alvoRef = ALVO_LAM01_19;
   // Eclipse Cross: o LAM01-07 continua; o LAM01-19 entra para ano menor ou igual a 2023
   const eclipse = veiculos.find(x => x.id === "mitsubishi-eclipse-cross");
-  eclipse.alvosExtras = [ALVO_LAM01_19];
-  eclipse.alvoRef = { ...eclipse.alvoRef, anos: ">=2024" };
-  eclipse.medidas = { ...eclipse.medidas, anos: ">=2024" };
+  // Eclipse Cross (equipe Autoglass): 2019 a 2024 = 1,75 m / 1300 mm / 420 mm (LAM01-19); 2025 em diante = ficha anterior (3 m / 360 mm, LAM01-07)
+  eclipse.alvosExtras = [{ ...eclipse.alvoRef, anos: ">=2025" }];
+  eclipse.alvoRef = { ...ALVO_LAM01_19, anos: "2019 a 2024" };
+  eclipse.medidasExtras = [M_MITSU(">=2025")];
   /* Materiais instrutivos fornecidos pela equipe Autoglass.
      Os PDFs não ficam mais embutidos na página (limite de 16 MB). Para liberar o download,
      preencha "link" com o endereço do arquivo na pasta compartilhada da Autoglass. */
@@ -2251,7 +2258,6 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
   /* Alertas que valem para todos os veículos de uma montadora (texto literal) */
   const alertasMarca = [
     { marca: "BYD", ...atencao("É NECESSÁRIO ATENÇÃO REDOBRADA NAS TENTATIVAS DE CALIBRAÇÃO DA MONTADORA BYD, POIS ALGUNS VEÍCULOS NÃO ESTÃO CALIBRANDO, OU CALIBRAM E NÃO GERAM LAUDO DE SUCESSO.") },
-    { marca: "Mitsubishi", ...atencao("MITSUBISHI ACIMA DE 2025 NÃO ESTÁ CALIBRANDO DEVIDO GATEWAY DE SEGURANÇA QUE POSSUI NA MONTADORA. ESTÁ APENAS GERANDO DIAGNÓSTICO.") },
     { marca: "Renault", ...critico("VEÍCULOS DA MONTADORA RENAULT NÃO ESTAMOS CALIBRANDO POIS NÃO TEMOS O ALVO EM LOJA E NOSSO SCANNER NÃO TEM IDENTIFICAÇÃO DO RENAULT.") },
     { marca: "Geely", ...critico("NOSSO SCANNER AINDA NÃO ESTÁ CALIBRANDO ESTA MONTADORA E NÃO ESTÁ GERANDO DIAGNÓSTICO.") },
     { marca: "Jetour", ...critico("NOSSO SCANNER AINDA NÃO ESTÁ CALIBRANDO ESTA MONTADORA E NÃO ESTÁ GERANDO DIAGNÓSTICO.") },
@@ -2482,6 +2488,7 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
      O id precisa ser único: é ele que marca a novidade como lida no navegador.
      ========================================================== */
   const novidades = [
+    { id: "2026-12-07-eclipse-cross", data: "2026-12-07", tipo: "alterado", titulo: "Eclipse Cross: caminho e medidas por ano", descricao: "De 2019 a 2024: novo caminho pela América do Sul (LATAM), altura 1300 mm, 1,75 m do centro da roda até o alvo e alvos 420 mm. De 2025 em diante: caminho e medidas anteriores.", link: "#/consulta?marca=Mitsubishi" },
     { id: "2026-11-23-nome-portal", data: "2026-11-23", tipo: "alterado", titulo: "Novo nome: Portal do Suporte Técnico - CEC", descricao: "O site passou a se chamar Portal do Suporte Técnico - CEC.", link: "#/sobre" },
     { id: "2026-11-23-jeep-opcional", data: "2026-11-23", tipo: "alterado", titulo: "Jeep Compass e Commander: caminho opcional", descricao: "Compass e Commander ganharam um caminho opcional de calibração pelo Diagnóstico Local (módulo FFCM), para todos os anos.", link: "#/consulta?marca=Jeep" },
     { id: "2026-11-23-leapmotor", data: "2026-11-23", tipo: "alterado", titulo: "Leapmotor: não calibra", descricao: "A montadora Leapmotor não calibra nenhum veículo. O alerta já aparece na consulta e em Alertas importantes.", link: "#/consulta?marca=Leapmotor" },
@@ -2801,10 +2808,11 @@ function temCat(v, c) {
 }
 const textoMedidas = m => [m.instrucao, `Altura: ${m.altura}`, ...m.etapas.map(e => `${e.rotulo}: ${e.distancia} ${e.referencia}`), m.alvo ? `Alvo: ${m.alvo}` : null, ...(m.notas || [])].filter(Boolean).join("\n");
 const textoCaminho = c => (c.rotulo ? c.rotulo + ": " : "") + c.texto;
+const tituloMedidas = (v, m) => nomeVeiculo(v) + ((v.medidasExtras || []).length && m.anos ? ` (${formatarAnos(m.anos)})` : "");
 function textoResposta(v, c) {
   switch (c) {
     case "caminho": return v.caminhos.map(textoCaminho).join("\n");
-    case "medidas": return textoMedidas(v.medidas);
+    case "medidas": return [textoMedidas(v.medidas), ...(v.medidasExtras || []).map(mx => (mx.anos ? formatarAnos(mx.anos) + ":\n" : "") + textoMedidas(mx))].join("\n\n");
     case "tipo": return DADOS.tiposCalibracao[v.tipoCalibracao].nome;
     case "checklist": return checklistsDe(v).map(k => k.itens.join("\n")).join("\n");
     case "orientacoes": return [...v.orientacoes.map(o => `${o.titulo}: ${o.texto}`), ...regrasDe(v).map(r => `${r.pergunta} ${r.resposta}`)].join("\n");
@@ -3289,7 +3297,10 @@ function TipoCalibracao({ v }) {
 function ConteudoCategoria({ v, cat, compacto }) {
   switch (cat) {
     case "caminho": return html`<div>${v.caminhos.map((c, i) => html`<${CaminhoCompacto} key=${i} caminho=${c} />`)}</div>`;
-    case "medidas": return html`<${Medidas} m=${v.medidas} compacto=${compacto} />`;
+    case "medidas": return html`<div>
+      <${Medidas} m=${v.medidas} compacto=${compacto} />
+      ${(v.medidasExtras || []).map((mx, i) => html`<div key=${i}><p className="hint">Outro registro de medidas${mx.anos ? `: ${formatarAnos(mx.anos)}` : ""}</p><${Medidas} m=${mx} compacto=${compacto} /></div>`)}
+    </div>`;
     case "tipo": return html`<${TipoCalibracao} v=${v} />`;
     case "checklist": return compacto
       ? html`<div>${checklistsDe(v).map(k => html`<div key=${k.id}><p className="hint">${k.titulo}</p><ul className="plainlist">${k.itens.map((t, i) => html`<li key=${i}>${t}</li>`)}</ul></div>`)}</div>`
@@ -3325,7 +3336,7 @@ function CopiarCategoria({ v, cat, caminho }) {
     const texto = caminho ? caminho.texto : v.caminhos.map(textoCaminho).join("\n");
     return html`<${CopyButton} texto=${texto} rotulo="Copiar caminho" sucesso="Caminho copiado" />`;
   }
-  if (cat === "medidas") return html`<${CopyButton} texto=${`${nomeVeiculo(v)}\n${textoMedidas(v.medidas)}`} rotulo="Copiar medidas" sucesso="Medidas copiadas" />`;
+  if (cat === "medidas") return html`<${CopyButton} texto=${`${tituloMedidas(v, v.medidas)}\n${textoMedidas(v.medidas)}`} rotulo="Copiar medidas" sucesso="Medidas copiadas" />`;
   return null;
 }
 
@@ -3899,7 +3910,10 @@ function Veiculo({ id, params }) {
       ${m && html`<${Painel} id="medidas" icone="📏" titulo="Medidas" acao=${html`<${CopiarCategoria} v=${v} cat="medidas" />`}>
         <${Medidas} m=${m} pos=${usaEstatica(v) ? POSICIONAMENTO_ESTATICA : null} semAlvo=${mostrarAlvo} />
         ${(v.medidasExtras || []).map((mx, i) => html`<div className="subgroup" key=${i}>
-          <h3 className="subhead">Outro registro de medidas${mx.anos ? `: ${formatarAnos(mx.anos)}` : ""}</h3>
+          <div className="subhead-row">
+            <h3 className="subhead">Outro registro de medidas${mx.anos ? `: ${formatarAnos(mx.anos)}` : ""}</h3>
+            <${CopyButton} texto=${`${tituloMedidas(v, mx)}\n${textoMedidas(mx)}`} rotulo="Copiar medidas" sucesso="Medidas copiadas" />
+          </div>
           <${Medidas} m=${mx} />
         </div>`)}
       <//>`}
