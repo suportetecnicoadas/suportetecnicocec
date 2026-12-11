@@ -1949,6 +1949,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
       obs: "Nota de cadastro: a planilha tem dois registros identificados como “CRETA 2025”, um com seleção 2025 e outro com seleção 2024. O registro com “ANO DO CARRO” estava classificado na planilha como “MEDIDAS PARA CALIBRAÇÃO”." }),
     V("Hyundai", "HB20", { anos: ">=2014", sistema: CF, tipo: "ambas", medidas: { ...M_CRETA, anos: null } /* medidas informadas pela equipe Autoglass para os veículos Hyundai */,
       caminho: "DIAGNOSTICO LOCAL > HYUNDAI > SELECIONAR MANUALMENTE > (PUXA AUTOMÁTICO) > CALIBRAÇÃO ADAS > FVC (CAMERA DE VISAO FRONTAL) > FUNÇÃO ESPECIAL > SPC É CALIBRAÇÃO DINÂMICA / SPTAC É CALIBRAÇÃO ESTÁTICA > ALTURA 1415MM / 1ª ETAPA DE MEDIDA: 10CM DO PARACHOQUE ATÉ O ALVO / 2ª ETAPA DE MEDIDA: 1,20M DO PARACHOQUE ATÉ O ALVO" }),
+    V("Hyundai", "Palisade", { anos: ">=2024", sistema: CF, tipo: "ambas", medidas: { ...M_HYUNDAI_HB20, anos: null } /* medidas informadas pela equipe Autoglass para os veículos Hyundai */,
+      caminho: "DIAGNÓSTICO INTELIGENTE > HYUNDAI > ÁREA GERAL > FVC (MÓDULO DA CAMERA) > FUNÇÃO ESPECIAL" }) /* informado pela equipe Autoglass */,
 
     // ---------------- JAECOO ----------------
     V("Jaecoo", "J7", { anos: "MAIOR OU IGUAL A 2014", sistema: CF, tipo: "ambas", caminho: "(COM MOTOR LIGADO E ALGUÉM SENTADO NO BANCO DO MOTORISTA) - DIAGNÓSTICO LOCAL > CHERY > JAECOO J7 SERIES > JAECOO J7 (T1EJ) > FCM" }),
@@ -1976,6 +1978,11 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
       { rotulo: "Opcional", anos: ">=2016", texto: P.jeepFFCMLocal }], orientacoes: [
       { titulo: "Orientação física", texto: "Caso apareça erro no painel relacionado à parte física do veículo, verificar se a câmera está fora de posição. A loja deve verificar e reposicionar a câmera caso necessário." },
       { titulo: "Outra orientação", texto: "Caso o volante apresente desalinhamento e não seja possível realizar a calibração, considerar que pode existir um problema físico no veículo interferindo no sistema ADAS." }] }),
+    V("Jeep", "Avenger", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminhos: [
+      { rotulo: "Caminho principal", anos: ">=2016", texto: P.jeepFFCM },
+      { rotulo: "Opcional", anos: ">=2016", texto: P.jeepFFCMLocal }], orientacoes: [
+      { titulo: "Orientação física", texto: "Caso apareça erro no painel relacionado à parte física do veículo, verificar se a câmera está fora de posição. A loja deve verificar e reposicionar a câmera caso necessário." },
+      { titulo: "Outra orientação", texto: "Caso o volante apresente desalinhamento e não seja possível realizar a calibração, considerar que pode existir um problema físico no veículo interferindo no sistema ADAS." }] }) /* igual ao Compass (equipe Autoglass) */,
     V("Jeep", "Gladiator", { anos: ">=2016", sistema: CF, tipo: "dinamica", caminho: "DIAGNÓSTICO INTELIGENTE > ADAS > DESBLOQUEIO SGW > ADAS > FFCM > CALIBRAÇÃO FFCM" }),
 
     // ---------------- JETOUR ----------------
@@ -2502,6 +2509,8 @@ img.perfil-avatar{object-fit:cover;border:3px solid #FFFFFF;box-shadow:0 0 0 2px
      O id precisa ser único: é ele que marca a novidade como lida no navegador.
      ========================================================== */
   const novidades = [
+    { id: "2026-12-11-palisade", data: "2026-12-11", tipo: "novo", titulo: "Hyundai Palisade", descricao: "Nova ficha do Hyundai Palisade 2024 em diante, com caminho de calibração, medidas e alvo LAM01-09 da Hyundai.", link: "#/consulta?marca=Hyundai" },
+    { id: "2026-12-11-avenger", data: "2026-12-11", tipo: "novo", titulo: "Jeep Avenger", descricao: "Nova ficha do Jeep Avenger, com as mesmas informações do Compass: calibração dinâmica, caminho principal e opcional e orientações.", link: "#/consulta?marca=Jeep" },
     { id: "2026-12-07-kia", data: "2026-12-07", tipo: "novo", titulo: "Kia Niro e Sportage: caminho, medidas e alvo", descricao: "Kia Niro com caminho de calibração dinâmica (SPC) e estática (SPTAC). Niro e Sportage com medidas da estática (altura 1415 mm, 10 cm e 1,20 m do para-choque) e alvo LAM01-09.", link: "#/consulta?marca=Kia" },
     { id: "2026-12-07-eclipse-cross", data: "2026-12-07", tipo: "alterado", titulo: "Eclipse Cross: caminho e medidas por ano", descricao: "De 2019 a 2024: novo caminho pela América do Sul (LATAM), altura 1300 mm, 1,75 m do centro da roda até o alvo e alvos 420 mm. De 2025 em diante: caminho e medidas anteriores.", link: "#/consulta?marca=Mitsubishi" },
     { id: "2026-11-23-nome-portal", data: "2026-11-23", tipo: "alterado", titulo: "Novo nome: Portal do Suporte Técnico - CEC", descricao: "O site passou a se chamar Portal do Suporte Técnico - CEC.", link: "#/sobre" },
